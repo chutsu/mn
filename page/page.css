@@ -1,0 +1,137 @@
+/* The style of the saved notes: the notes link to it, it is copied into
+ * <notes-dir>/assets/ by the app. Do not edit the copy there. */
+body {
+  font: 16px/1.6 system-ui, sans-serif;
+  color: #1f2328;
+  background: #fff;
+}
+main {
+  max-width: 46rem;
+  margin: 3rem auto;
+  padding: 0 1rem;
+  counter-reset: figure;
+}
+h1, h2, h3 {
+  line-height: 1.25;
+  margin: 0 0 .4em;
+}
+main > :first-child {
+  margin-top: 0;
+}
+p, ul, ol, blockquote, figure, pre {
+  margin: .5em 0;
+}
+blockquote {
+  border-left: 3px solid #8888;
+  padding-left: 1em;
+  color: #656d76;
+}
+pre {
+  background: #f6f8fa;
+  padding: .8em 1em;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+/* The highlight.js style is added by page.js, after this one: `main` makes
+ * these win over its `pre code.hljs`, whatever the order. */
+main pre code, main pre code.hljs {
+  background: none;
+  padding: 0;
+  font-size: .875em;
+}
+code {
+  background: #8882;
+  padding: .1em .3em;
+  border-radius: 4px;
+  font-size: .9em;
+}
+figure img {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+  border-radius: 4px;
+}
+figcaption {
+  color: #656d76;
+  font-size: 1em;
+  text-align: center;
+}
+/* The table of contents, made by page.js, at the top right of wide pages */
+.toc {
+  display: none;
+}
+@media (min-width: 1250px) {
+  .toc {
+    display: block;
+    position: fixed;
+    top: 3rem;
+    right: 1.5rem;
+    width: 13rem;
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+    font-size: .8125rem;
+    line-height: 1.4;
+  }
+}
+.toc-title {
+  margin-bottom: .4rem;
+  font-weight: 600;
+  color: #656d76;
+}
+.toc a {
+  display: block;
+  padding: .15rem 0;
+  color: #656d76;
+  text-decoration: none;
+}
+.toc a:hover {
+  color: #1f2328;
+}
+.toc .toc-h2 {
+  padding-left: .8rem;
+}
+.toc .toc-h3 {
+  padding-left: 1.6rem;
+}
+figcaption::before {
+  counter-increment: figure;
+  content: "Figure " counter(figure) ": ";
+  font-weight: 600;
+}
+figcaption:empty {
+  display: none;
+}
+ul.todo {
+  list-style: none;
+  padding-left: .2em;
+}
+li[data-checked="1"]::before {
+  content: "\2611\00a0";
+}
+li[data-checked="0"]::before {
+  content: "\2610\00a0";
+}
+li[data-checked="1"] {
+  color: #656d76;
+  text-decoration: line-through;
+}
+hr {
+  border: 0;
+  border-top: 1px solid #8884;
+  margin: 1.5em 0;
+}
+@media (prefers-color-scheme: dark) {
+  body {
+    color: #e6edf3;
+    background: #0d1117;
+  }
+  pre {
+    background: #161b22;
+  }
+  .toc-title, .toc a {
+    color: #8b949e;
+  }
+  .toc a:hover {
+    color: #e6edf3;
+  }
+}

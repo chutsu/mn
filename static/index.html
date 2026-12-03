@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mn</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="view-list">
+<aside id="sidebar">
+  <div class="sidebar-head">
+    <a id="home" href="#" title="All notes">Notes</a>
+    <button id="new-note" title="New page">+ New</button>
+  </div>
+  <ul id="note-list"></ul>
+</aside>
+
+<div id="main">
+  <header id="topbar">
+    <button id="toggle-sidebar" title="Toggle sidebar">&#9776;</button>
+    <a id="all-notes" href="#">&larr; All notes</a>
+    <span id="status"></span>
+    <a id="view-html" target="_blank" rel="noopener">Open saved HTML</a>
+  </header>
+
+  <div id="list-view">
+    <div class="list-head">
+      <h1>Notes</h1>
+      <button id="list-new">+ New page</button>
+    </div>
+    <input id="list-filter" type="search" placeholder="Search pages"
+           autocomplete="off" spellcheck="false">
+    <ul id="notes-list"></ul>
+    <p id="list-empty" hidden></p>
+  </div>
+
+  <div id="content">
+    <div id="page">
+      <input id="title" type="text" placeholder="Untitled" spellcheck="false">
+      <div id="editor"></div>
+    </div>
+    <nav id="toc" hidden></nav>
+  </div>
+</div>
+
+<div id="toolbar" hidden>
+  <button data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+  <button data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+  <button data-cmd="underline" title="Underline (Ctrl+U)"><u>U</u></button>
+  <button data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+  <button data-cmd="code" title="Inline code (Ctrl+E)">&lt;/&gt;</button>
+  <button data-cmd="link" title="Link (Ctrl+K)">Link</button>
+  <input id="link-input" type="text" placeholder="Paste a link and press Enter" hidden>
+</div>
+<div id="menu" hidden></div>
+<input id="file-input" type="file" accept="image/*" hidden>
+<datalist id="code-languages">
+  <option value="python"><option value="c"><option value="cpp">
+  <option value="javascript"><option value="typescript"><option value="bash">
+  <option value="html"><option value="css"><option value="json">
+  <option value="yaml"><option value="sql"><option value="rust">
+  <option value="go"><option value="java"><option value="latex">
+  <option value="markdown"><option value="diff">
+</datalist>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

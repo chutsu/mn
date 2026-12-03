@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+
+# The notes are yours, not the app's: the default folder is for trying it out.
+# Keep your notes in a repository of their own (./mn.py --notes-dir ~/notes)
+/notes/
